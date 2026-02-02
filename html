@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HBD Brother! (Better Late Than Never) 🎂</title>
+<style>
+  :root { --primary: #00d2ff; --glass: rgba(0, 0, 0, 0.9); }
+  body {
+    margin: 0; background: #000 url('https://i.postimg.cc/FHtx8w63/IMG-0144.jpg') center/cover no-repeat fixed;
+    color: white; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; text-align: center; overflow: hidden;
+  }
+  .screen {
+    display: none; height: 100vh; width: 100vw; justify-content: center;
+    align-items: center; flex-direction: column; background: var(--glass);
+    padding: 20px; box-sizing: border-box; position: absolute; top: 0; left: 0;
+  }
+  .active { display: flex !important; animation: fadeIn 0.6s ease-in; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  
+  button {
+    padding: 14px 30px; background: var(--primary); color: #000; border: none;
+    border-radius: 8px; font-size: 18px; font-weight: 800; cursor: pointer;
+    margin-top: 20px; text-transform: uppercase; letter-spacing: 1px;
+    box-shadow: 0 0 15px var(--primary);
+  }
+  
+  .character { width: 250px; max-width: 75%; filter: drop-shadow(0 0 20px var(--primary)); animation: float 3s infinite ease-in-out; }
+  .item { width: 90px; height: 90px; cursor: pointer; margin: 10px; transition: 0.3s; }
+  
+  .letter-box {
+    max-width: 450px; background: rgba(255,255,255,0.05); padding: 30px;
+    border-radius: 15px; border: 2px solid var(--primary);
+    max-height: 60vh; overflow-y: auto; line-height: 1.6;
+  }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+  .hidden { display: none !important; }
+  #yt-player { position: absolute; top: -9999px; left: -9999px; visibility: hidden; }
+  .poem-line { display: block; margin-bottom: 5px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div id="yt-player"></div>
+
+<div id="s1" class="screen active">
+  <h1 style="color:var(--primary); font-size: 2.5rem;">WAIT... ISN'T IT FEBRUARY? 🤔</h1>
+  <p style="font-size: 1.1rem; max-width: 80%;">Yeah, I know. October was a long time ago. <br>But better late than never, right?</p>
+  <button onclick="startExperience()">Unlock Late Gift 🔓</button>
+</div>
+
+<div id="s2" class="screen">
+  <h2>Still gotta blow 'em out! 🕯️</h2>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <img id="candleImg" src="https://i.postimg.cc/bw3GXBYH/E57724BC-F170-420F-BFA3-CF3D19A34ADB.gif" width="120" style="margin-bottom: -10px; z-index: 2;">
+    <img src="https://i.postimg.cc/s2b78NwV/27E9B9A6-9F77-4E71-A16B-8E67B674C584.png" width="220" style="z-index: 1;">
+  </div>
+  <button id="cutBtn" class="hidden" onclick="next('s2','s3')">Finally! 🍰</button>
+</div>
+
+<div id="s3" class="screen">
+  <h2>October vibes in Feb 🍰</h2>
+  <img class="character" src="https://i.postimg.cc/tgqMJYjJ/BC84192D-3C5D-45BF-AC60-709C1D92D3B7.png">
+  <p>Tap the cake to claim your (slightly aged) slice.</p>
+  <img src="https://i.postimg.cc/s2b78NwV/27E9B9A6-9F77-4E71-A16B-8E67B674C584.png" style="width:100px; cursor:pointer;" onclick="this.style.opacity='0'; document.getElementById('walkBtn').classList.remove('hidden');">
+  <button id="walkBtn" class="hidden" onclick="next('s3','s4')">Next Level ➡️</button>
+</div>
+
+<div id="s4" class="screen">
+  <h2>Real Since Day 1 🤜🤛</h2>
+  <img class="character" src="https://i.postimg.cc/0ycCtnTM/40550E92-9D67-449C-BF27-733EE0A8DF9F.png">
+  <p>Doesn't matter what month it is, you're still the GOAT.</p>
+  <button onclick="next('s4','s5')">Keep Moving</button>
+</div>
+
+<div id="s5" class="screen">
+  <div id="itemBox">
+    <h2>Grab your loot... 🎒</h2>
+    <img src="https://i.postimg.cc/yNJsxQB9/322A3434-B20A-4F50-9AAB-EF310D1F1D5E.gif" class="item" onclick="pluck(this)">
+    <img src="https://i.postimg.cc/4N8Dc6Wb/800FAECB-79F1-4034-9C03-343143EA43C4.gif" class="item" onclick="pluck(this)">
+    <img src="https://i.postimg.cc/Nf0VQyQH/5E908609-3677-410A-B705-BA8ECF03E742.gif" class="item" onclick="pluck(this)">
+  </div>
+  <div id="charWithLoot" class="hidden">
+     <img class="character" src="https://i.postimg.cc/CKL2vzdb/IMG-0168.png">
+     <br>
+     <button onclick="next('s5','s6')">Open the Note 💌</button>
+  </div>
+</div>
+
+<div id="s6" class="screen">
+  <img class="character" src="https://i.postimg.cc/pXz3rwgx/IMG-0167.png">
+  <button onclick="next('s6','s7')">Read Card</button>
+</div>
+
+<div id="s7" class="screen">
+  <div class="letter-box">
+    <h3 style="color:var(--primary); font-size: 1.4rem; margin-top:0; text-transform: uppercase;">A Very Belated HBD!</h3>
+    <p style="font-style: italic; opacity: 0.8; margin-bottom: 15px;">(Sorry I missed October, but you're worth celebrating year-round!)</p>
+    <span class="poem-line">Happy Birthday brother,</span>
+    <span class="poem-line">May all your dreams come true,</span>
+    <span class="poem-line">For you deserve the very best</span>
+    <span class="poem-line">In life to come to you.</span>
+    <br>
+    <span class="poem-line">We have a special bond</span>
+    <span class="poem-line">Through years of being together,</span>
+    <span class="poem-line">The memories of those family times</span>
+    <span class="poem-line">Is something I will always treasure.</span>
+    <br>
+    <span class="poem-line">So all the best of wishes</span>
+    <span class="poem-line">Are in this card today,</span>
+    <span class="poem-line">And may the year which lies ahead</span>
+    <span class="poem-line">Bring lots of luck your way.</span>
+  </div>
+  <h1 style="color:var(--primary); margin-top:20px;">LOVE YOU BRO! 🎉</h1>
+</div>
+
+<script>
+let player;
+let plucked = 0;
+
+var tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+var firstScriptTag = document.getElementsByTagName('script')[0];
+firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('yt-player', {
+    height: '0', width: '0', videoId: 'Wf4_QRHPbGo',
+    playerVars: { 'autoplay': 0, 'loop': 1, 'playlist': 'Wf4_QRHPbGo' }
+  });
+}
+
+function startExperience() {
+  if (player && player.playVideo) { player.playVideo(); }
+  next('s1', 's2');
+}
+
+function next(curr, nextId) {
+  document.getElementById(curr).classList.remove('active');
+  document.getElementById(nextId).classList.add('active');
+  if (nextId === 's2') {
+    setTimeout(() => { 
+      document.getElementById('candleImg').src = "https://i.postimg.cc/bNqNz95w/IMG-0172.png";
+      document.getElementById('cutBtn').classList.remove('hidden');
+    }, 3500);
+  }
+}
+
+function pluck(el) {
+  el.style.transform = "scale(0)";
+  setTimeout(() => {
+    el.style.display = "none";
+    plucked++;
+    if(plucked === 3) {
+      document.getElementById('itemBox').classList.add('hidden');
+      document.getElementById('charWithLoot').classList.remove('hidden');
+    }
+  }, 200);
+}
+</script>
+</body>
+</html>
